@@ -41,6 +41,25 @@ public class GestionSalles extends JFrame implements ActionListener {
         modele = new DefaultTableModel(new String[]{"Code", "Bâtiment", "Capacité", "Type"}, 0);
         tableau = new JTable(modele);
         tableau.setDefaultEditor(Object.class, null);
+        tableau.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && tableau.getSelectedRow() != -1) {
+                int ligne = tableau.convertRowIndexToModel(tableau.getSelectedRow());
+                txtCode.setText(modele.getValueAt(ligne, 0).toString());
+                txtCapacite.setText(modele.getValueAt(ligne, 2).toString());
+                for (int i = 0; i < cmbBatiment.getItemCount(); i++) {
+                    if (cmbBatiment.getItemAt(i).getNom().equals(modele.getValueAt(ligne, 1).toString())) {
+                        cmbBatiment.setSelectedIndex(i);
+                        break;
+                    }
+                }
+                for (int i = 0; i < cmbType.getItemCount(); i++) {
+                    if (cmbType.getItemAt(i).getNom().equals(modele.getValueAt(ligne, 3).toString())) {
+                        cmbType.setSelectedIndex(i);
+                        break;
+                    }
+                }
+            }
+        });
         add(new JScrollPane(tableau), BorderLayout.CENTER);
 
         JPanel bas = new JPanel(new GridLayout(2, 1));

@@ -46,6 +46,29 @@ public class GestionReservations extends JFrame implements ActionListener {
         modele = new DefaultTableModel(new String[]{"N°", "Date", "Début", "Fin", "Salle", "Enseignant"}, 0);
         JTable tableau = new JTable(modele);
         tableau.setDefaultEditor(Object.class, null);
+        tableau.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && tableau.getSelectedRow() != -1) {
+                int ligne = tableau.convertRowIndexToModel(tableau.getSelectedRow());
+                txtId.setText(modele.getValueAt(ligne, 0).toString());
+                txtDate.setText(modele.getValueAt(ligne, 1).toString());
+                txtDebut.setText(modele.getValueAt(ligne, 2).toString().substring(0, 5));
+                txtFin.setText(modele.getValueAt(ligne, 3).toString().substring(0, 5));
+                String codeSalle = modele.getValueAt(ligne, 4).toString();
+                String nomEnseignant = modele.getValueAt(ligne, 5).toString();
+                for (int i = 0; i < cmbSalle.getItemCount(); i++) {
+                    if (cmbSalle.getItemAt(i).getCode().equals(codeSalle)) {
+                        cmbSalle.setSelectedIndex(i);
+                        break;
+                    }
+                }
+                for (int i = 0; i < cmbEnseignant.getItemCount(); i++) {
+                    if (cmbEnseignant.getItemAt(i).getNom().equals(nomEnseignant)) {
+                        cmbEnseignant.setSelectedIndex(i);
+                        break;
+                    }
+                }
+            }
+        });
         add(new JScrollPane(tableau), BorderLayout.CENTER);
 
         JPanel boutons = new JPanel(new FlowLayout());

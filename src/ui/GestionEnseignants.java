@@ -36,6 +36,15 @@ public class GestionEnseignants extends JFrame implements ActionListener {
         modele = new DefaultTableModel(new String[]{"Matricule", "Nom", "Département", "Email"}, 0);
         JTable tableau = new JTable(modele);
         tableau.setDefaultEditor(Object.class, null);
+        tableau.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && tableau.getSelectedRow() != -1) {
+                int ligne = tableau.convertRowIndexToModel(tableau.getSelectedRow());
+                txtMatricule.setText(modele.getValueAt(ligne, 0).toString());
+                txtNom.setText(modele.getValueAt(ligne, 1).toString());
+                txtDepartement.setText(modele.getValueAt(ligne, 2).toString());
+                txtEmail.setText(modele.getValueAt(ligne, 3).toString());
+            }
+        });
         add(new JScrollPane(tableau), BorderLayout.CENTER);
 
         JPanel bas = new JPanel(new GridLayout(2, 1));

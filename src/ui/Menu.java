@@ -34,7 +34,7 @@ public class Menu extends JFrame implements ActionListener {
         mb.add(mFichier);
         mb.add(mGestion);
         mb.add(mAffichage);
-        setJMenuBar(mb);fi
+        setJMenuBar(mb);
 
         miSalles.addActionListener(this);
         miEnseignants.addActionListener(this);
