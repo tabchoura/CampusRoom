@@ -1,19 +1,29 @@
 package ui;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-// Menu principal : JMenuBar, JMenu, JMenuItem et ActionListener, comme le TP.
 public class Menu extends JFrame implements ActionListener {
-    private JMenuItem miSalles, miEnseignants, miReservations, miTableauBord, miPlanning, miQuitter;
+
+    private JMenuItem miSalles;
+    private JMenuItem miEnseignants;
+    private JMenuItem miReservations;
+    private JMenuItem miTableauBord;
+    private JMenuItem miPlanning;
+    private JMenuItem miQuitter;
 
     public Menu() {
+
         super("CampusRoom");
-        setSize(650, 350);
+
+        setSize(1250, 750);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        // Menu principal
         JMenuBar mb = new JMenuBar();
+
         JMenu mGestion = new JMenu("Gestion");
         JMenu mAffichage = new JMenu("Affichage");
         JMenu mFichier = new JMenu("Fichier");
@@ -28,14 +38,19 @@ public class Menu extends JFrame implements ActionListener {
         mGestion.add(miSalles);
         mGestion.add(miEnseignants);
         mGestion.add(miReservations);
+
         mAffichage.add(miTableauBord);
         mAffichage.add(miPlanning);
+
         mFichier.add(miQuitter);
+
         mb.add(mFichier);
         mb.add(mGestion);
         mb.add(mAffichage);
+
         setJMenuBar(mb);
 
+        // Actions des menus
         miSalles.addActionListener(this);
         miEnseignants.addActionListener(this);
         miReservations.addActionListener(this);
@@ -43,22 +58,59 @@ public class Menu extends JFrame implements ActionListener {
         miPlanning.addActionListener(this);
         miQuitter.addActionListener(this);
 
-        JLabel bienvenue = new JLabel("Bienvenue dans CampusRoom", SwingConstants.CENTER);
-        add(bienvenue, BorderLayout.CENTER);
+        // Page d'accueil
+        JPanel accueil = new JPanel(new BorderLayout(10, 10));
+
+        JLabel bienvenue = new JLabel(
+                "Bienvenue dans CampusRoom",
+                SwingConstants.CENTER
+        );
+
+        bienvenue.setFont(
+                new Font("Arial", Font.BOLD, 26)
+        );
+
+        bienvenue.setBorder(
+                BorderFactory.createEmptyBorder(15, 5, 10, 5)
+        );
+
+        accueil.add(bienvenue, BorderLayout.NORTH);
+
+        // Calendrier journalier
+        CalendrierJournalier calendrier = new CalendrierJournalier();
+
+        accueil.add(calendrier, BorderLayout.CENTER);
+
+        add(accueil, BorderLayout.CENTER);
+
         setVisible(true);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == miSalles) new GestionSalles();
-        else if (e.getSource() == miEnseignants) new GestionEnseignants();
-        else if (e.getSource() == miReservations) new GestionReservations();
-        else if (e.getSource() == miTableauBord) new TableauBord();
-        else if (e.getSource() == miPlanning) new Planning();
-        else if (e.getSource() == miQuitter) System.exit(0);
+
+        if (e.getSource() == miSalles) {
+            new GestionSalles();
+
+        } else if (e.getSource() == miEnseignants) {
+            new GestionEnseignants();
+
+        } else if (e.getSource() == miReservations) {
+            new GestionReservations();
+
+        } else if (e.getSource() == miTableauBord) {
+            new TableauBord();
+
+        } else if (e.getSource() == miPlanning) {
+            new Planning();
+
+        } else if (e.getSource() == miQuitter) {
+            System.exit(0);
+        }
     }
 
     public static void main(String[] args) {
-        new Menu();
+
+        SwingUtilities.invokeLater(() -> new Menu());
     }
 }
