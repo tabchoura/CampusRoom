@@ -12,6 +12,7 @@ public class Menu extends JFrame implements ActionListener {
     private JMenuItem miTableauBord;
     private JMenuItem miPlanning;
     private JMenuItem miQuitter;
+    private CalendrierJournalier calendrier;
 
     public Menu() {
 
@@ -77,7 +78,7 @@ public class Menu extends JFrame implements ActionListener {
         accueil.add(bienvenue, BorderLayout.NORTH);
 
         // Calendrier journalier
-        CalendrierJournalier calendrier = new CalendrierJournalier();
+        calendrier = new CalendrierJournalier();
 
         accueil.add(calendrier, BorderLayout.CENTER);
 
@@ -96,7 +97,7 @@ public class Menu extends JFrame implements ActionListener {
             new GestionEnseignants();
 
         } else if (e.getSource() == miReservations) {
-            new GestionReservations();
+            new GestionReservations(calendrier::actualiser);
 
         } else if (e.getSource() == miTableauBord) {
             new TableauBord();

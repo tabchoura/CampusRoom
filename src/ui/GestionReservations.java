@@ -19,8 +19,14 @@ public class GestionReservations extends JFrame implements ActionListener {
     private JButton btnAjouter, btnModifier, btnAnnuler, btnAfficher, btnEffacer;
     private DefaultTableModel modele;
     private ReservationDAO dao = new ReservationDAO();
+    private final Runnable onReservationChange;
 
     public GestionReservations() {
+        this(() -> {});
+    }
+
+    public GestionReservations(Runnable onReservationChange) {
+        this.onReservationChange = onReservationChange;
         setTitle("Gestion des réservations");
         setSize(850, 500);
         setLocationRelativeTo(null);
@@ -134,18 +140,29 @@ public class GestionReservations extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         try {
             if (e.getSource() == btnAjouter) {
-                if (dao.ajouter(saisirReservation(0))) JOptionPane.showMessageDialog(this, "Réservation ajoutée !");
+                if (dao.ajouter(saisirReservation(0))) {
+                    JOptionPane.showMessageDialog(this, "Réservation ajoutée !");
+                    onReservationChange.run();
+                }
                 afficher(dao.trouverTous());
             } else if (e.getSource() == btnModifier) {
-                if (dao.modifier(saisirReservation(idReservation()))) JOptionPane.showMessageDialog(this, "Réservation modifiée !");
-                else JOptionPane.showMessageDialog(this, "Réservation introuvable ou aucune modification.");
+                if (dao.modifier(saisirReservation(idReservation()))) {
+                    JOptionPane.showMessageDialog(this, "Réservation modifiée !");
+                    onReservationChange.run();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Réservation introuvable ou aucune modification.");
+                }
                 afficher(dao.trouverTous());
             } else if (e.getSource() == btnAnnuler) {
                 int id = idReservation();
                 int choix = JOptionPane.showConfirmDialog(this, "Annuler la réservation n°" + id + " ?", "Confirmation", JOptionPane.YES_NO_OPTION);
                 if (choix == JOptionPane.YES_OPTION) {
-                    if (dao.supprimer(id)) JOptionPane.showMessageDialog(this, "Réservation annulée !");
-                    else JOptionPane.showMessageDialog(this, "Réservation introuvable.");
+                    if (dao.supprimer(id)) {
+                        JOptionPane.showMessageDialog(this, "Réservation annulée !");
+                        onReservationChange.run();
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Réservation introuvable.");
+                    }
                     afficher(dao.trouverTous());
                 }
             } else if (e.getSource() == btnAfficher) {
