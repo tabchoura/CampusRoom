@@ -61,6 +61,7 @@ public class Menu extends JFrame implements ActionListener {
 
         // Page d'accueil
         JPanel accueil = new JPanel(new BorderLayout(10, 10));
+        accueil.setBackground(new Color(249, 246, 252));
 
         JLabel bienvenue = new JLabel(
                 "Bienvenue dans CampusRoom",
@@ -70,6 +71,9 @@ public class Menu extends JFrame implements ActionListener {
         bienvenue.setFont(
                 new Font("Arial", Font.BOLD, 26)
         );
+        bienvenue.setOpaque(true);
+        bienvenue.setBackground(new Color(239, 231, 248));
+        bienvenue.setForeground(new Color(75, 65, 88));
 
         bienvenue.setBorder(
                 BorderFactory.createEmptyBorder(15, 5, 10, 5)

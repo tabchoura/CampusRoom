@@ -1,6 +1,7 @@
 package ui;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.awt.event.*;
 import java.sql.SQLException;
@@ -82,6 +83,57 @@ public class GestionSalles extends JFrame implements ActionListener {
         bas.add(recherche);
         add(bas, BorderLayout.SOUTH);
 
+        Color fond = new Color(249, 246, 252);
+        Color lavande = new Color(239, 231, 248);
+        Color rose = new Color(250, 229, 235);
+        Color menthe = new Color(226, 243, 234);
+        Color bleu = new Color(226, 238, 250);
+        Color peche = new Color(252, 239, 224);
+
+        getContentPane().setBackground(fond);
+        formulaire.setBackground(lavande);
+        bas.setBackground(fond);
+        boutons.setBackground(lavande);
+        recherche.setBackground(new Color(233, 243, 239));
+
+        for (Component composant : formulaire.getComponents()) {
+            if (composant instanceof JLabel) {
+                composant.setForeground(new Color(75, 65, 88));
+            } else if (composant instanceof JTextField || composant instanceof JComboBox<?>) {
+                composant.setBackground(Color.WHITE);
+            }
+        }
+        txtRecherche.setBackground(Color.WHITE);
+        cmbRecherche.setBackground(Color.WHITE);
+
+        tableau.setBackground(Color.WHITE);
+        tableau.setGridColor(new Color(226, 220, 234));
+        tableau.setSelectionBackground(new Color(220, 232, 247));
+        tableau.setSelectionForeground(new Color(55, 58, 75));
+        tableau.getTableHeader().setBackground(new Color(225, 215, 239));
+        tableau.getTableHeader().setForeground(new Color(65, 55, 78));
+        tableau.getTableHeader().setFont(tableau.getTableHeader().getFont().deriveFont(Font.BOLD));
+        tableau.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                Component cellule = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    cellule.setBackground(row % 2 == 0 ? new Color(248, 245, 251) : Color.WHITE);
+                    cellule.setForeground(new Color(65, 60, 72));
+                }
+                return cellule;
+            }
+        });
+
+        styliserBouton(btnAjouter, menthe);
+        styliserBouton(btnModifier, bleu);
+        styliserBouton(btnSupprimer, rose);
+        styliserBouton(btnEffacer, new Color(239, 234, 244));
+        styliserBouton(btnRechercher, new Color(224, 241, 236));
+        styliserBouton(btnAfficher, peche);
+
         btnAjouter.addActionListener(this);
         btnModifier.addActionListener(this);
         btnSupprimer.addActionListener(this);
@@ -98,6 +150,16 @@ public class GestionSalles extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, "Erreur : " + e.getMessage());
         }
         setVisible(true);
+    }
+
+    private void styliserBouton(JButton bouton, Color couleur) {
+        bouton.setBackground(couleur);
+        bouton.setForeground(new Color(65, 58, 73));
+        bouton.setFocusPainted(false);
+        bouton.setOpaque(true);
+        bouton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 214, 228)),
+                BorderFactory.createEmptyBorder(6, 12, 6, 12)));
     }
 
     private Salle saisirSalle() {

@@ -1,6 +1,7 @@
 package ui;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.awt.event.*;
 import java.sql.Date;
@@ -63,9 +64,67 @@ public class TableauBord extends JFrame implements ActionListener {
         listes.add(pRes);
         add(listes, BorderLayout.CENTER);
 
+        Color fond = new Color(249, 246, 252);
+        getContentPane().setBackground(fond);
+        haut.setBackground(fond);
+        compteurs.setBackground(new Color(239, 231, 248));
+        recherche.setBackground(new Color(233, 243, 239));
+        listes.setBackground(fond);
+        pSalles.setBackground(Color.WHITE);
+        pRes.setBackground(Color.WHITE);
+        styliserCompteur(lblSalles, new Color(226, 243, 234));
+        styliserCompteur(lblReservations, new Color(226, 238, 250));
+        styliserCompteur(lblDisponibles, new Color(252, 239, 224));
+        styliserTableau(tSalles);
+        styliserTableau(tRes);
+        styliserBouton(btnVerifier);
+
         btnVerifier.addActionListener(this);
         actualiser();
         setVisible(true);
+    }
+
+    private void styliserCompteur(JLabel compteur, Color couleur) {
+        compteur.setOpaque(true);
+        compteur.setBackground(couleur);
+        compteur.setForeground(new Color(65, 58, 73));
+        compteur.setFont(compteur.getFont().deriveFont(Font.BOLD));
+        compteur.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 214, 228)),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
+    }
+
+    private void styliserTableau(JTable tableau) {
+        tableau.setBackground(Color.WHITE);
+        tableau.setGridColor(new Color(226, 220, 234));
+        tableau.setSelectionBackground(new Color(220, 232, 247));
+        tableau.setSelectionForeground(new Color(55, 58, 75));
+        tableau.getTableHeader().setBackground(new Color(225, 215, 239));
+        tableau.getTableHeader().setForeground(new Color(65, 55, 78));
+        tableau.getTableHeader().setFont(tableau.getTableHeader().getFont().deriveFont(Font.BOLD));
+        tableau.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                Component cellule = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    cellule.setBackground(row % 2 == 0 ? new Color(248, 245, 251) : Color.WHITE);
+                    cellule.setForeground(new Color(65, 60, 72));
+                }
+                return cellule;
+            }
+        });
+    }
+
+    private void styliserBouton(JButton bouton) {
+        bouton.setBackground(new Color(226, 238, 250));
+        bouton.setForeground(new Color(65, 58, 73));
+        bouton.setFocusPainted(false);
+        bouton.setOpaque(true);
+        bouton.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 214, 228)),
+                BorderFactory.createEmptyBorder(6, 12, 6, 12)));
     }
 
     private void actualiser() {

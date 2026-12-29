@@ -25,7 +25,7 @@ public class CalendrierJournalier extends JPanel {
     public CalendrierJournalier() {
 
         setLayout(new BorderLayout(10, 10));
-        setBackground(new Color(245, 245, 250));
+        setBackground(new Color(249, 246, 252));
 
         // DATE DU JOUR
 
@@ -33,13 +33,14 @@ public class CalendrierJournalier extends JPanel {
                 new FlowLayout(FlowLayout.CENTER)
         );
 
-        haut.setBackground(new Color(245, 245, 250));
+        haut.setBackground(new Color(239, 231, 248));
 
         lblDate = new JLabel();
 
         lblDate.setFont(
                 new Font("Arial", Font.BOLD, 20)
         );
+        lblDate.setForeground(new Color(75, 65, 88));
 
         haut.add(lblDate);
 
@@ -51,9 +52,11 @@ public class CalendrierJournalier extends JPanel {
                 new GridLayout(0, 1, 2, 2)
         );
 
-        grille.setBackground(Color.WHITE);
+        grille.setBackground(new Color(249, 246, 252));
 
         JScrollPane scroll = new JScrollPane(grille);
+        scroll.getViewport().setBackground(new Color(249, 246, 252));
+        scroll.setBorder(BorderFactory.createLineBorder(new Color(220, 214, 228)));
 
         add(scroll, BorderLayout.CENTER);
 
@@ -61,7 +64,9 @@ public class CalendrierJournalier extends JPanel {
 
         lblErreur = new JLabel(" ");
 
-        lblErreur.setForeground(Color.RED);
+        lblErreur.setForeground(new Color(170, 75, 90));
+        lblErreur.setBackground(new Color(250, 229, 235));
+        lblErreur.setOpaque(true);
 
         add(lblErreur, BorderLayout.SOUTH);
 
@@ -127,6 +132,7 @@ public class CalendrierJournalier extends JPanel {
         grille.setLayout(
                 new GridLayout(salles.size() + 1, 1, 2, 2)
         );
+        grille.setBackground(new Color(249, 246, 252));
 
         // EN-TETE DES HORAIRES
 
@@ -135,7 +141,7 @@ public class CalendrierJournalier extends JPanel {
         );
 
         entete.add(
-                creerCellule("SALLE", new Color(210, 215, 230), true)
+                creerCellule("SALLE", new Color(225, 215, 239), true)
         );
 
         for (int i = 0; i < NOMBRE_CRENEAUX; i++) {
@@ -153,7 +159,7 @@ public class CalendrierJournalier extends JPanel {
             entete.add(
                     creerCellule(
                             texte,
-                            new Color(210, 215, 230),
+                            new Color(225, 215, 239),
                             true
                     )
             );
@@ -174,7 +180,7 @@ public class CalendrierJournalier extends JPanel {
             ligne.add(
                     creerCellule(
                             salle.getCode(),
-                            new Color(235, 230, 250),
+                            new Color(239, 231, 248),
                             true
                     )
             );
@@ -240,7 +246,7 @@ public class CalendrierJournalier extends JPanel {
                     ligne.add(
                             creerCellule(
                                     "",
-                                    Color.WHITE,
+                                    new Color(255, 253, 255),
                                     false
                             )
                     );
@@ -341,25 +347,25 @@ public class CalendrierJournalier extends JPanel {
 
         if (type.equalsIgnoreCase("TP")) {
 
-            return new Color(210, 230, 255);
+            return new Color(226, 238, 250);
         }
 
         if (type.equalsIgnoreCase("TD")) {
 
-            return new Color(220, 245, 220);
+            return new Color(226, 243, 234);
         }
 
         if (type.equalsIgnoreCase("Amphi")) {
 
-            return new Color(255, 225, 205);
+            return new Color(252, 239, 224);
         }
 
         if (type.equalsIgnoreCase("Cours")) {
 
-            return new Color(235, 225, 250);
+            return new Color(239, 231, 248);
         }
 
-        return new Color(245, 235, 220);
+        return new Color(250, 239, 230);
     }
 
     // CREATION D'UNE CELLULE
@@ -373,11 +379,13 @@ public class CalendrierJournalier extends JPanel {
     JPanel cellule = new JPanel(new BorderLayout());
 
     cellule.setBackground(couleur);
+        cellule.setBorder(BorderFactory.createLineBorder(new Color(230, 224, 236)));
 
     JLabel label = new JLabel(
             texte,
             SwingConstants.CENTER
     );
+    label.setForeground(new Color(65, 60, 72));
 
     if (entete) {
         label.setFont(
