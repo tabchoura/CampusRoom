@@ -1,89 +1,85 @@
-# CampusRoom — version simple (TP Java 2)
+# CampusRoom
 
-Cette version reprend la méthode du cours Bibliothèque :
-- **model** : classes avec attributs privés, constructeur, getters et setters.
-- **dao** : méthodes CRUD avec Connection, PreparedStatement, ResultSet et try/catch.
-- **util** : DatabaseManager et TestConnexion, comme le TP.
-- **ui** : Menu.java et des JFrame indépendantes avec ActionListener, JPanel,
-  GridLayout, FlowLayout, JLabel, JTextField, JComboBox, JButton, JTable et JOptionPane.
-- Aucun framework, aucune interface graphique personnalisée, aucun BaseDAO,
-  aucune classe auxiliaire de présentation.
+Application de bureau Java Swing pour gérer les salles et les réservations
+d'un campus. Les données sont stockées dans MySQL ou MariaDB et l'accès à la
+base utilise JDBC.
 
-Pour limiter le nombre de classes, les opérations ajouter, modifier,
-supprimer et rechercher sont regroupées dans une fenêtre par entité.
-Les valeurs sont saisies dans les champs du formulaire, comme dans les
-fenêtres AjoutLivre / ModifierLivre / SupprimerLivre du TP.
+## Prérequis
 
-## Lancement (si la base campusroom existe déjà)
+- Un JDK installé.
+- MySQL ou MariaDB démarré (par exemple avec XAMPP).
+- Le pilote MySQL Connector/J, déjà placé dans `lib/mysql-connector-j-26.10.0.jar`.
+- Visual Studio Code avec l'extension **Extension Pack for Java**, ou un terminal.
 
-1. Décompresser l'archive.
-2. Copier le fichier mysql-connector-j-xxx.jar de l'ancien projet vers lib/.
-3. Dans VS Code : File > Open Folder, choisir le dossier CampusRoomSimple qui
-   contient directement .vscode, lib et src.
-4. Laisser MySQL démarré dans XAMPP. Ne pas réimporter campusroom.sql si la
-   base campusroom a déjà été créée.
-5. Ouvrir src/util/TestConnexion.java et cliquer sur Run.
-6. Ouvrir src/ui/Menu.java et cliquer sur Run.
+## Configuration de la connexion JDBC
 
-Si le PC n'a pas encore la base, importer campusroom.sql dans phpMyAdmin.
-Le script est identique à celui de la première version, avec les données
-de démonstration. Les paramètres (port 3306, utilisateur root et mot de passe
-vide pour XAMPP) se trouvent dans DatabaseManager.java.
+La configuration par défaut, adaptée à une installation XAMPP locale, se
+trouve dans `src/util/DatabaseManager.java` :
 
-## Arborescence
+| Paramètre | Valeur par défaut |
+|---|---|
+| URL JDBC | `jdbc:mysql://localhost:3306/campusroom` |
+| Pilote | `com.mysql.cj.jdbc.Driver` |
+| Utilisateur | `root` |
+| Mot de passe | vide |
 
-CampusRoomSimple/
-- .vscode/settings.json
-- bin/ (classes compilées automatiquement)
-- lib/ (placer le JAR MySQL ici)
-- src/model : Batiment, TypeSalle, Salle, Enseignant, Reservation
-- src/dao : ReferenceDAO, SalleDAO, EnseignantDAO, ReservationDAO, StatistiqueDAO
-- src/ui : Menu, GestionSalles, GestionEnseignants, GestionReservations, TableauBord, Planning
-- src/util : DatabaseManager, TestConnexion
-- campusroom.sql
-- README.md
 
-## Démonstration
 
-Dans la barre de menus :
-- Gestion > Salles : saisir les champs puis Ajouter. Pour Modifier, saisir le
-  code de la salle existante et les nouvelles valeurs. Pour Supprimer, saisir
-  le code existant puis confirmer. Rechercher par code, capacité minimale,
-  bâtiment ou type.
-- Gestion > Enseignants : mêmes opérations avec le matricule comme identifiant.
-  Rechercher par nom ou département.
-- Gestion > Réservations : choisir salle et enseignant, saisir date AAAA-MM-JJ
-  et heures HH:MM. Cliquer sur Ajouter. Pour modifier ou annuler, saisir le
-  numéro de la réservation dans le champ N°, en plus des nouvelles valeurs
-  si modification. Les réservations annulées sont supprimées définitivement.
-- Affichage > Tableau de bord : trois compteurs, créneau choisi, salles libres
-  et prochaines réservations.
-- Affichage > Planning et statistiques : choisir jour ou semaine (lundi au
-  dimanche), filtrer par salle et matricule de l'enseignant.
+### Créer et initialiser la base
 
-Pour tester un conflit sur les données initiales, essayer aujourd'hui
-(le jour de l'import initial) A101 de 11h à 13h. Une réservation 10h–12h
-existe déjà. Le créneau doit être refusé. A101 de 12h à 14h est permis
-si aucune autre réservation n'a été créée à ce créneau.
+1. Démarrez le serveur MySQL/MariaDB.
+2. Importez `campusroom.sql` dans phpMyAdmin (onglet **Importer**) ou exécutez
+   ce script avec votre client MySQL.
+3. Le script crée la base `campusroom`, les tables et des données fictives de
+   démonstration. Il ajoute les réservations de démonstration uniquement si
+   la table des réservations est vide.
 
-Si une salle ou un enseignant est utilisé dans une réservation, supprimer
-la réservation avant de supprimer l'entité (contrainte de clé étrangère).
+## Lancement de l’application
 
-## La règle métier obligatoire
+### Avec Visual Studio Code
 
-ReservationDAO vérifie le chevauchement avec cette condition SQL, pour la
-même salle et la même date :
+1. Ouvrez le dossier racine du projet `CampusRoom` dans VS Code, et non le
+   dossier `src` seul.
+2. Vérifiez que MySQL/MariaDB est démarré et que les paramètres JDBC sont
+   corrects.
+3. Ouvrez `src/util/TestConnexion.java` et lancez **Run Java**. Le message
+   « Connexion à campusroom réussie ! » confirme la connexion.
+4. Ouvrez `src/ui/Menu.java` et lancez **Run Java** pour afficher l’application.
 
-    heure_debut < nouvelle_heure_fin
-    AND heure_fin > nouvelle_heure_debut
 
-Le seul mécanisme un peu plus avancé est la transaction JDBC avec commit,
-rollback et le verrouillage de salle : il est exigé par le cahier des charges,
-afin d'éviter deux réservations concurrentes.
 
-## Vérifications
+## Fonctionnalités
 
-Les 18 fichiers Java compilent. Cette version n'a pas pu être exécutée
-avec une véritable base XAMPP et un affichage graphique dans l'environnement
-de préparation. La connexion et les fonctionnalités doivent être retestées
-localement. Le fichier JDBC n'est pas inclus.
+- **Calendrier journalier** : vue des salles et de leurs réservations par
+  créneaux de 30 minutes, de 08:00 à 18:00.
+- **Gestion des salles** : ajout, modification et suppression ; recherche par
+  code, capacité minimale, bâtiment ou type de salle.
+- **Gestion des enseignants** : ajout, modification et suppression ; recherche
+  par nom et département.
+- **Gestion des réservations** : création, modification, affichage et annulation
+  (suppression) d’une réservation pour une salle, un enseignant, une date et un
+  horaire.
+- **Contrôle des conflits** : une réservation est refusée si le créneau chevauche
+  une réservation existante pour la même salle et le même jour. Deux créneaux
+  qui se suivent sont autorisés. Le contrôle est effectué dans une transaction
+  JDBC avec verrouillage de la salle.
+- **Tableau de bord** : nombre de salles, nombre de réservations du jour,
+  disponibilité des salles pour un créneau choisi et liste des prochaines
+  réservations.
+- **Planning et statistiques** : consultation par jour ou par semaine, filtres
+  par salle et enseignant, nombre de réservations et heures d’occupation par
+  salle.
+
+Les réservations utilisent le format de date `AAAA-MM-JJ` et le format d’heure
+`HH:MM`. Les clés étrangères empêchent la suppression d’une salle ou d’un
+enseignant encore utilisé dans une réservation : supprimez ou annulez d’abord
+les réservations concernées.
+
+## Organisation du projet
+
+- `src/model/` : modèles `Batiment`, `TypeSalle`, `Salle`, `Enseignant` et `Reservation`.
+- `src/dao/` : accès JDBC aux données et requêtes métier/statistiques.
+- `src/ui/` : fenêtres Swing, menus, calendrier, tableau de bord et planning.
+- `src/util/` : `DatabaseManager` et `TestConnexion`.
+- `campusroom.sql` : création du schéma et jeu de données de démonstration.
+- `lib/` : pilote JDBC MySQL Connector/J.

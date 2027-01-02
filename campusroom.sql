@@ -1,5 +1,4 @@
--- CampusRoom — script MySQL / MariaDB (XAMPP).
--- Exécutable dans phpMyAdmin > Importer. Ne supprime pas de tables existantes.
+
 CREATE DATABASE IF NOT EXISTS campusroom CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campusroom;
 
@@ -53,7 +52,7 @@ INSERT IGNORE INTO Enseignant VALUES
 ('ENS002','Youssef Mansour','Mathématiques','youssef@example.org'),
 ('ENS003','Sonia Trabelsi','Physique','sonia@example.org');
 
--- Démo à lancer sur une base sans réservations (aucun doublon à la réimportation).
+
 INSERT INTO Reservation (salle_code,enseignant_matricule,date_reservation,heure_debut,heure_fin)
 SELECT d.salle_code,d.enseignant_matricule,d.date_reservation,d.heure_debut,d.heure_fin
 FROM (

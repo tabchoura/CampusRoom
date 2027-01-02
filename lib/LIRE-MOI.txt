@@ -1,3 +1,0 @@
-Copier ici le fichier mysql-connector-j-26.10.0.jar extrait de l'archive ZIP
-téléchargée sur https://dev.mysql.com/downloads/connector/j/.
-Le pilote JDBC n'est pas inclus dans cette archive.
